@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKR — Мастер создания цели</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="application">
+  <aside class="navigation" aria-label="Разделы">
+    <div class="logo"><span class="logo-mark">➤</span> saby <span class="nav-more">···</span></div>
+    <div class="enterprise"><span>☰</span> ПРЕДПРИЯТИЕ</div>
+    <div class="nav-row"><span>☏</span>Контакты <small><em>13</em> 13</small></div>
+    <div class="nav-row"><span>☑</span>Задачи <small><em>7</em> 32</small></div>
+    <div class="nav-row"><span>▱</span>Бизнес</div>
+    <div class="nav-row"><span>♙</span>Сотрудники <img class="nav-arrow" src="assets/9180a90b0ce25479.svg" alt=""></div>
+    <div class="nav-row active"><span></span>OKR</div>
+    <div class="nav-row"><span>➤</span>Документы</div>
+    <div class="nav-row"><span>▧</span>Компании <img class="nav-arrow" src="assets/ef6fd61b91c0b340.svg" alt=""></div>
+    <div class="nav-row"><span>✳</span>Маркетинг</div>
+    <div class="nav-row"><span>♧</span>Календарь</div>
+    <div class="nav-row"><span>21</span>Календарь</div>
+    <div class="nav-row"><img class="nav-avatar" src="assets/152ac4e5c4f9c234.png" alt="">Сдобников С.В.</div>
+    <div class="nav-row"><span>⚙</span>Настройки</div>
+  </aside>
+  <main class="workspace">
+    <div class="workspace-top"><button type="button" class="add" id="addGoal" aria-label="Создать цель" title="Создать цель">＋</button></div>
+    <div class="year-toolbar"><strong id="currentYear">2024</strong><button type="button" class="round-year" id="prevYear" aria-label="Предыдущий год"><img src="assets/9953e38a55b39515.svg" alt=""></button><button type="button" class="round-year forward" id="nextYear" aria-label="Следующий год"><img src="assets/9953e38a55b39515.svg" alt=""></button></div>
+    <div class="main-area" id="mainArea">
+      <div class="empty" id="empty">
+        <div class="empty-copy">
+          <h1>OKR - цели и ключевые результаты</h1>
+          <p>Для начала добавьте стратегические цели компании, а затем разделите их на тактические цели команд.</p>
+          <p>Цели могут быть регулярными, например, повторяться каждый год, или разовыми на любой произвольный период.</p>
+          <button type="button" class="create-orange" id="startGoal">Создать цель</button>
+        </div>
+        <img class="hierarchy" src="assets/2a99347564b54377.svg" alt="">
+      </div>
+      <div class="goal-list" id="goalList" hidden></div>
+    </div>
+  </main>
+  <aside class="tools" aria-label="Дополнительные элементы">
+    <div class="top-tools"><span class="cc">СС</span><span>⚙</span><span>▦</span></div>
+    <div class="bottom-tools"><span class="day"><b>16</b><small>чт</small></span><span>♧</span><span>☏</span><span class="help"><img src="assets/466fe8647f17d5e1.svg" alt="Справка"></span></div>
+  </aside>
+</div>
+<div id="shade" class="shade" hidden></div>
+<div id="unitMenu" class="unit-menu" role="dialog" aria-label="Выбор единицы измерения" hidden></div>
+<div id="wizard" class="wizard" role="dialog" aria-modal="true" aria-label="Настройка цели" hidden></div>
+<div id="popover" class="popover" hidden></div>
+<div id="editorShade" class="editor-shade" hidden></div>
+<div id="editor" class="editor" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
