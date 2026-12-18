@@ -1,0 +1,16 @@
+/* Local design-system fonts, shared by all demos. */
+@font-face{font-family:"Inter";src:url("./fonts/Inter-Regular-hint.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("./fonts/Inter-Italic-hint.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("./fonts/Inter-Medium-hint.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("./fonts/Inter-MediumItalic-hint.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("./fonts/Inter-SemiBold-hint.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("./fonts/Inter-SemiBoldItalic-hint.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"cbuc-icons";src:url("./fonts/cbuc-icons.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"cbuc-icons24";src:url("./fonts/cbuc-icons24.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Accordion-Font";src:url("./fonts/Accordion-Font.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Accordion-Font-20";src:url("./fonts/Accordion-Font-20.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+.ds-icon{display:inline-grid;place-items:center;font-style:normal;font-weight:400;line-height:1;letter-spacing:0;font-synthesis:none;flex:none;text-align:center;user-select:none}
+.ds-icon-16{font-family:"cbuc-icons";font-size:16px}
+.ds-icon-24{font-family:"cbuc-icons24";font-size:24px}
+.ds-accordion{font-family:"Accordion-Font";font-size:16px}
+.ds-accordion-20{font-family:"Accordion-Font-20";font-size:20px}

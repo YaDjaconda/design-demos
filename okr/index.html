@@ -4,29 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OKR — Мастер создания цели</title>
+<link rel="preload" href="../shared/fonts/Inter-Regular-hint.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
 <div class="application">
   <aside class="navigation" aria-label="Разделы">
-    <div class="logo"><span class="logo-mark">➤</span> saby <span class="nav-more">···</span></div>
-    <div class="enterprise"><span>☰</span> ПРЕДПРИЯТИЕ</div>
-    <div class="nav-row"><span>☏</span>Контакты <small><em>13</em> 13</small></div>
-    <div class="nav-row"><span>☑</span>Задачи <small><em>7</em> 32</small></div>
-    <div class="nav-row"><span>▱</span>Бизнес</div>
-    <div class="nav-row"><span>♙</span>Сотрудники <img class="nav-arrow" src="assets/9180a90b0ce25479.svg" alt=""></div>
+    <div class="logo"><span class="ds-icon ds-icon-24 logo-mark" aria-hidden="true">&#xE9E2;</span> saby <span class="ds-icon ds-icon-24 nav-more" aria-hidden="true">&#xEAB4;</span></div>
+    <div class="enterprise"><span class="ds-icon ds-accordion" aria-hidden="true">&#xE91F;</span> ПРЕДПРИЯТИЕ</div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE928;</span>Контакты <small><em>13</em> 13</small></div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE93C;</span>Задачи <small><em>7</em> 32</small></div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE940;</span>Бизнес</div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE938;</span>Сотрудники <img class="nav-arrow" src="assets/9180a90b0ce25479.svg" alt=""></div>
     <div class="nav-row active"><span></span>OKR</div>
-    <div class="nav-row"><span>➤</span>Документы</div>
-    <div class="nav-row"><span>▧</span>Компании <img class="nav-arrow" src="assets/ef6fd61b91c0b340.svg" alt=""></div>
-    <div class="nav-row"><span>✳</span>Маркетинг</div>
-    <div class="nav-row"><span>♧</span>Календарь</div>
-    <div class="nav-row"><span>21</span>Календарь</div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE93E;</span>Документы</div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE93F;</span>Компании <img class="nav-arrow" src="assets/ef6fd61b91c0b340.svg" alt=""></div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE912;</span>Маркетинг</div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE90F;</span>Календарь</div>
+    <div class="nav-row"><span class="calendar-icon" aria-hidden="true"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE93B;</span><b>21</b></span>Календарь</div>
     <div class="nav-row"><img class="nav-avatar" src="assets/152ac4e5c4f9c234.png" alt="">Сдобников С.В.</div>
-    <div class="nav-row"><span>⚙</span>Настройки</div>
+    <div class="nav-row"><span class="ds-icon ds-accordion-20" aria-hidden="true">&#xE92D;</span>Настройки</div>
   </aside>
   <main class="workspace">
-    <div class="workspace-top"><button type="button" class="add" id="addGoal" aria-label="Создать цель" title="Создать цель">＋</button></div>
+    <div class="workspace-top"><button type="button" class="add" id="addGoal" aria-label="Создать цель" title="Создать цель"><span class="ds-icon ds-icon-24" aria-hidden="true">&#xEADD;</span></button></div>
     <div class="year-toolbar"><strong id="currentYear">2024</strong><button type="button" class="round-year" id="prevYear" aria-label="Предыдущий год"><img src="assets/9953e38a55b39515.svg" alt=""></button><button type="button" class="round-year forward" id="nextYear" aria-label="Следующий год"><img src="assets/9953e38a55b39515.svg" alt=""></button></div>
     <div class="main-area" id="mainArea">
       <div class="empty" id="empty">
@@ -42,8 +44,8 @@
     </div>
   </main>
   <aside class="tools" aria-label="Дополнительные элементы">
-    <div class="top-tools"><span class="cc">СС</span><span>⚙</span><span>▦</span></div>
-    <div class="bottom-tools"><span class="day"><b>16</b><small>чт</small></span><span>♧</span><span>☏</span><span class="help"><img src="assets/466fe8647f17d5e1.svg" alt="Справка"></span></div>
+    <div class="top-tools"><span class="cc">СС</span><span class="ds-icon ds-icon-24" aria-hidden="true">&#xE61B;</span><span class="ds-icon ds-icon-24" aria-hidden="true">&#xE6DF;</span></div>
+    <div class="bottom-tools"><span class="day"><b>16</b><small>чт</small></span><span class="ds-icon ds-icon-16" aria-hidden="true">&#xE636;</span><span class="ds-icon ds-icon-16" aria-hidden="true">&#xE65D;</span><span class="help"><img src="assets/466fe8647f17d5e1.svg" alt="Справка"></span></div>
   </aside>
 </div>
 <div id="shade" class="shade" hidden></div>

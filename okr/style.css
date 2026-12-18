@@ -1,4 +1,4 @@
-:root{--sidebar:200px;--rail:52px;--ink:#111;--muted:#8991a9;--pale:#aab0c1;--secondary:#313e78;--border:#d2d6da;--accent:#d63c00;--blue:#265fa1;--panel:#f8f8f8;--green:#12a12c;--shadow:0 0 23px #0000001f,0 0 8px #0000001f;--font:Inter,Arial,sans-serif}
+:root{--sidebar:200px;--rail:52px;--ink:#111;--muted:#8991a9;--pale:#aab0c1;--secondary:#313e78;--border:#d2d6da;--accent:#d63c00;--blue:#265fa1;--panel:#f8f8f8;--green:#12a12c;--shadow:0 0 23px #0000001f,0 0 8px #0000001f;--font:"Inter",Arial,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;color:var(--ink);font:15px/1.2 var(--font);letter-spacing:-.014em}
@@ -10,7 +10,7 @@ input::placeholder,textarea::placeholder{color:#8991a999;opacity:1}
 .application{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr) var(--rail);height:100dvh;background:var(--panel)}
 .navigation{background:#2c3e50;color:#e9ebec;overflow:auto;position:relative}
 .logo{display:flex;align-items:center;gap:7px;height:50px;padding:10px 12px;font-size:21px;letter-spacing:-.04em}
-.logo-mark{display:grid;place-items:center;background:#153248;color:#026db1;border-radius:50%;width:30px;height:30px;font-size:22px;transform:rotate(-20deg)}
+.logo-mark{display:grid;place-items:center;background:#153248;color:#026db1;border-radius:50%;width:30px;height:30px;font-size:22px;transform:none}
 .nav-more{margin-left:auto;color:#9badb8;letter-spacing:2px;font-weight:bold;font-size:20px}
 .enterprise{display:flex;gap:14px;align-items:center;padding:4px 20px 12px;color:#a8b3bf8f;font-size:10px;letter-spacing:.14em}
 .enterprise span{font-size:19px;color:#90a0ab}
@@ -170,3 +170,23 @@ input::placeholder,textarea::placeholder{color:#8991a999;opacity:1}
 
 /* Keep the numeric glyph inside its menu slot; the description is an inline editor. */
 .unit-icon.number{font-size:15px;letter-spacing:-.06em;flex:none}.description{resize:none}
+
+/* Design-system glyphs are rendered from the provided fonts, not system symbols. */
+.logo .logo-mark{font-size:24px;color:#0c94ff;font-weight:400;letter-spacing:0}
+.logo .nav-more{font-size:24px;color:#668199;font-weight:400;letter-spacing:0}
+.enterprise .ds-icon{font-size:16px}
+.nav-row>.ds-icon,.nav-row .calendar-icon{font-size:20px;color:#9cb1c7;flex:none}
+.nav-row .calendar-icon{position:relative;height:20px;display:grid;place-items:center}
+.calendar-icon b{font-family:var(--font);font-size:15px;line-height:1;position:absolute;top:5px;left:0;right:0;font-weight:400;text-align:center}
+.add .ds-icon{font-size:24px}
+.tools .ds-icon-16{font-size:16px;color:#333}
+.tools .ds-icon-24{font-size:24px}
+.year-toolbar strong,.tools .cc,.day b{font-weight:600}
+.save .ds-icon{font-size:16px}
+.chevron .ds-icon{font-size:24px}
+.chevron .up{transform:rotate(180deg)}
+.trend-button .ds-icon{font-size:20px}
+.trend-button .reverse-trend{transform:scaleY(-1)}
+.unit-icon .ds-icon{font-size:24px}
+.unit-button .ds-icon{font-size:24px}
+.list-option .reverse-trend{transform:scaleY(-1)}

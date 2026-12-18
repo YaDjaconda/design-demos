@@ -2,6 +2,9 @@
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img = (file, alt='') => '<img src="assets/'+file+'" alt="'+esc(alt)+'">';
+const fontIcon=(code,size=24,extra='')=>'<span class="ds-icon ds-icon-'+size+(extra?' '+extra:'')+'" aria-hidden="true">&#x'+code+';</span>';
+const trendIcon=(more)=>fontIcon('E634',24,more?'':'reverse-trend');
+const unitGlyph=(unit)=>unit.id==='money'?fontIcon('E696'):esc(unit.glyph);
 const closeIcon = () => img('790936a8823fc8ee.svg');
 const asset = {check:'855208da668e17cd.svg',dot:'a316cbc22b5aa8d9.svg',radio:'5848720ea9a1f8f0.svg'};
 const units = [{id:'logical',title:'Логическая (да/нет)',glyph:'Bool'},{id:'money',title:'Деньги',glyph:'♧',multi:true},{id:'number',title:'Число',glyph:'123',multi:true},{id:'percent',title:'Процент',glyph:'%'},{id:'time',title:'Время',glyph:'◷'}];
@@ -36,7 +39,7 @@ function updateRegistry(){
 }
 function showMenu(){
   pageMode='menu';draft=null;step='initial';dialog='';error='';hidePopover();$('shade').hidden=false;$('wizard').hidden=true;$('unitMenu').hidden=false;
-  $('unitMenu').innerHTML='<div class="unit-head">ЦЕЛЬ<button class="close" data-action="close" title="Закрыть" aria-label="Закрыть">'+closeIcon()+'</button></div>'+units.map(u=>'<div class="unit-item" role="button" tabindex="0" data-action="start" data-type="'+u.id+'" data-mult="'+(u.multi?'тыс':'')+'"><span class="unit-icon '+u.id+'">'+esc(u.glyph)+'</span><span>'+u.title+'</span>'+(u.multi?'<button type="button" class="unit-tail" data-action="mult-menu" data-type="'+u.id+'" aria-label="Выбрать множитель '+u.title+'">тыс '+img('9180a90b0ce25479.svg')+'</button>':'')+'</div>').join('')+'<hr class="unit-divider"><button class="unit-item" data-action="start" data-type="group" data-mult=""><span class="unit-icon">⊞</span>Группа</button>';
+  $('unitMenu').innerHTML='<div class="unit-head">ЦЕЛЬ<button class="close" data-action="close" title="Закрыть" aria-label="Закрыть">'+closeIcon()+'</button></div>'+units.map(u=>'<div class="unit-item" role="button" tabindex="0" data-action="start" data-type="'+u.id+'" data-mult="'+(u.multi?'тыс':'')+'"><span class="unit-icon '+u.id+'">'+unitGlyph(u)+'</span><span>'+u.title+'</span>'+(u.multi?'<button type="button" class="unit-tail" data-action="mult-menu" data-type="'+u.id+'" aria-label="Выбрать множитель '+u.title+'">тыс '+img('9180a90b0ce25479.svg')+'</button>':'')+'</div>').join('')+'<hr class="unit-divider"><button class="unit-item" data-action="start" data-type="group" data-mult=""><span class="unit-icon">⊞</span>Группа</button>';
 }
 function startGoal(type,mult=''){
   if(mult==='полный формат')mult='';
@@ -53,10 +56,10 @@ function summary(){
 function detailMarkup(){
   const group=draft.type==='group',numeric=draft.type!=='logical'&&!group, u=selectedUnit();
   const label='План'+(draft.multiplier?', '+draft.multiplier:'');
-  return '<div class="details"><div class="name-line"><div class="inline-input '+(error==='name'?'error':'')+'"><input id="goalName" data-field="name" placeholder="Название" aria-label="Название" value="'+esc(draft.name)+'" autocomplete="off"><button class="name-list" data-action="choose-name" title="Выбрать цель" aria-label="Выбрать цель">'+img('e14e9029afa82629.svg')+'</button></div>'+(!group?'<button type="button" class="icon-btn chevron" data-action="toggle-names" title="Краткое и служебное имя" aria-label="Краткое и служебное имя">'+(draft.showNames?'⌃':'⌄')+'</button>':'')+'</div>'+
+  return '<div class="details"><div class="name-line"><div class="inline-input '+(error==='name'?'error':'')+'"><input id="goalName" data-field="name" placeholder="Название" aria-label="Название" value="'+esc(draft.name)+'" autocomplete="off"><button class="name-list" data-action="choose-name" title="Выбрать цель" aria-label="Выбрать цель">'+img('e14e9029afa82629.svg')+'</button></div>'+(!group?'<button type="button" class="icon-btn chevron" data-action="toggle-names" title="Краткое и служебное имя" aria-label="Краткое и служебное имя">'+fontIcon('E9AA',24,draft.showNames?'up':'')+'</button>':'')+'</div>'+
   (error==='name'?'<div class="error-text">Укажите название цели</div>':'')+
   (draft.showNames?'<div class="short-names"><label>Краткое имя<input data-field="shortName" id="shortName" value="'+esc(draft.shortName)+'"></label><label>Служебное имя<input data-field="serviceName" id="serviceName" value="'+esc(draft.serviceName)+'"></label></div>':'')+
-  (numeric?'<div class="plan-line"><label class="plan-field">'+esc(label)+'<input id="plan" data-field="plan" value="'+esc(draft.plan)+'" placeholder="0" inputmode="decimal" aria-label="План"></label><button class="icon-btn" data-action="thresholds" title="Пороги" aria-label="Пороги">⋮</button><button class="unit-button" data-action="change-unit" title="Единицы измерения" aria-label="Единицы измерения">'+esc(u.glyph)+'</button><button class="trend-button" data-action="trend" title="Что лучше" aria-label="Что лучше">'+(draft.trend==='more'?'↗':'↘')+'</button></div>'+
+  (numeric?'<div class="plan-line"><label class="plan-field">'+esc(label)+'<input id="plan" data-field="plan" value="'+esc(draft.plan)+'" placeholder="0" inputmode="decimal" aria-label="План"></label><button class="icon-btn" data-action="thresholds" title="Пороги" aria-label="Пороги">'+fontIcon('E9D9')+'</button><button class="unit-button" data-action="change-unit" title="Единицы измерения" aria-label="Единицы измерения">'+unitGlyph(u)+'</button><button class="trend-button" data-action="trend" title="Что лучше" aria-label="Что лучше">'+trendIcon(draft.trend==='more')+'</button></div>'+
   (draft.thresholds?'<div class="scale '+(draft.trend==='less'?'reverse':'')+'"><div class="scale-track"><i></i><i></i></div><div class="scale-labels"><button data-action="thresholds">'+esc(draft.bad||'?')+'</button><button data-action="thresholds">'+esc(draft.good||draft.plan||'0')+'</button></div></div>':''):'')+
   '<textarea class="description" data-field="description" aria-label="Описание" placeholder="Опишите цель, каких результатов хотите достичь">'+esc(draft.description)+'</textarea></div>';
 }
@@ -77,7 +80,7 @@ function render(focusName=false){
   $('wizard').innerHTML='<div class="wizard-head"><button class="parent" data-action="parent" title="Родительская цель">'+esc(draft.parent)+'</button><span class="spacer"></span>'+
   (draft.repeat&&!group?'<button class="due" data-action="due">'+esc(draft.due||'до 31.12')+'</button>'+img('83f4afd7ef73c4cd.svg'):'')+
   (!group?'<button class="owner" data-action="owner" title="Ответственный"><span class="owner-name">'+esc(draft.owner||'Ответственный')+'</span>'+(draft.owner==='Балдина Анна'?'<img src="assets/avatar.png" alt="">':'')+'</button>':'')+
-  '<button class="save" type="button" data-action="save" title="Сохранить" aria-label="Сохранить">✓</button><button class="close" type="button" data-action="close" title="Закрыть" aria-label="Закрыть">'+closeIcon()+'</button></div>'+
+  '<button class="save" type="button" data-action="save" title="Сохранить" aria-label="Сохранить">'+fontIcon('E75E',16)+'</button><button class="close" type="button" data-action="close" title="Закрыть" aria-label="Закрыть">'+closeIcon()+'</button></div>'+
   detailMarkup()+(group?'<div class="wizard-steps"><button class="link" data-action="group-period">Выбрать период</button>'+(draft.start&&draft.end?' <span class="link">'+esc(monthLabel(draft.start)+' — '+monthLabel(draft.end))+'</span>':'')+'</div>':'<div class="wizard-steps '+(step==='done'?'finished':'')+'">'+summary()+
     (step==='initial'?'<div class="step-current initial">'+nextButton()+futureSteps('initial')+'</div>':step==='repeat'?repeatMarkup():step==='value'?valueMarkup():step==='interim'?interimMarkup():step==='total'?totalMarkup():'')+'</div>');
   if(focusName)$('goalName')?.focus();
@@ -122,12 +125,12 @@ function selectList(anchor,title,items,action,selected='',width=250){
   $('popover').querySelector('.search-input').focus();
 }
 function monthPicker(anchor,kind='period'){
-  openPopover(anchor,'<h3>Период действия</h3><label class="field">Начало<input type="month" id="periodStart" value="'+esc(draft.start)+'"></label><label class="field">Окончание<input type="month" id="periodEnd" value="'+esc(draft.end)+'"></label><div class="popup-actions"><button class="close" data-action="dismiss-pop">×</button><button class="save" data-action="apply-period" aria-label="Применить">✓</button></div>',270);
+  openPopover(anchor,'<h3>Период действия</h3><label class="field">Начало<input type="month" id="periodStart" value="'+esc(draft.start)+'"></label><label class="field">Окончание<input type="month" id="periodEnd" value="'+esc(draft.end)+'"></label><div class="popup-actions"><button class="close" data-action="dismiss-pop">×</button><button class="save" data-action="apply-period" aria-label="Применить">'+fontIcon('E75E',16)+'</button></div>',270);
 }
 function metricPicker(anchor,forDependency=false){selectList(anchor,forDependency?'Зависит от':'Показатели',testMetrics,forDependency?'set-dependency':'set-metric',draft.metric,330)}
 function openEditor(){
   hidePopover();dialog='formula';$('editorShade').hidden=false;$('editor').hidden=false;
-  $('editor').innerHTML='<div class="editor-head"><span>Формула</span><div style="display:flex;align-items:center;gap:8px"><button class="save" data-action="apply-editor" aria-label="Сохранить формулу">✓</button><button class="close" data-action="close-editor">'+closeIcon()+'</button></div></div><textarea id="formulaEdit" spellcheck="false" aria-label="Редактировать формулу" placeholder="// Введите код">'+esc(draft.formula)+'</textarea><div class="dependencies">Зависит от '+draft.depends.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+  $('editor').innerHTML='<div class="editor-head"><span>Формула</span><div style="display:flex;align-items:center;gap:8px"><button class="save" data-action="apply-editor" aria-label="Сохранить формулу">'+fontIcon('E75E',16)+'</button><button class="close" data-action="close-editor">'+closeIcon()+'</button></div></div><textarea id="formulaEdit" spellcheck="false" aria-label="Редактировать формулу" placeholder="// Введите код">'+esc(draft.formula)+'</textarea><div class="dependencies">Зависит от '+draft.depends.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
   $('formulaEdit').focus();
 }
 function closeEditor(){$('editor').hidden=true;$('editorShade').hidden=true;dialog=''}
@@ -154,7 +157,7 @@ function perform(el){
   case 'apply-period':{
     const start=$('periodStart').value,end=$('periodEnd').value;if(!start||!end||start>end){showToast('Проверьте период действия');break}draft.start=start;draft.end=end;if(draft.type==='group')draft.repeat='once';render();break
   }
-  case 'due':openPopover(el,'<h3>Срок</h3><label class="field">Дата<input type="date" id="dueDate" value="'+esc(draft.dueDate||year+'-12-31')+'"></label><div class="popup-actions"><button class="save" data-action="apply-due" aria-label="Применить">✓</button></div>',210);break;
+  case 'due':openPopover(el,'<h3>Срок</h3><label class="field">Дата<input type="date" id="dueDate" value="'+esc(draft.dueDate||year+'-12-31')+'"></label><div class="popup-actions"><button class="save" data-action="apply-due" aria-label="Применить">'+fontIcon('E75E',16)+'</button></div>',210);break;
   case 'apply-due':{const t=$('dueDate').value;if(t){draft.dueDate=t;const [_,m,d]=t.split('-');draft.due='до '+d+'.'+m;}render();break;}
   case 'logical-value':draft.value=v;step='interim';render();break;
   case 'value':draft.value=v;error='';render();if(v==='metric')metricPicker($('wizard').querySelector('[data-action="value"][data-value="metric"]'));if(v==='formula')$('wizard').querySelector('[data-field="formula"]').focus();break;
@@ -173,12 +176,12 @@ function perform(el){
   case 'edit-formula':openEditor();break;
   case 'apply-editor':draft.formula=$('formulaEdit').value;closeEditor();render();break;
   case 'close-editor':closeEditor();break;
-  case 'trend':openPopover(el,'<button class="list-option '+(draft.trend==='more'?'selected':'')+'" data-action="set-trend" data-value="more">↗　Больше</button><button class="list-option '+(draft.trend==='less'?'selected':'')+'" data-action="set-trend" data-value="less">↘　Меньше</button>',160);break;
+  case 'trend':openPopover(el,'<button class="list-option '+(draft.trend==='more'?'selected':'')+'" data-action="set-trend" data-value="more">'+trendIcon(true)+'　Больше</button><button class="list-option '+(draft.trend==='less'?'selected':'')+'" data-action="set-trend" data-value="less">'+trendIcon(false)+'　Меньше</button>',160);break;
   case 'set-trend':draft.trend=v;render();break;
   case 'change-unit':openPopover(el,optionList(units.filter(u=>u.id!=='logical').map(u=>u.title),'set-unit',selectedUnit().title)+'<hr class="unit-divider">'+optionList(multipliers,'set-mult',draft.multiplier||'полный формат'),180);break;
   case 'set-unit':draft.type=units.find(u=>u.title===v).id;if(!selectedUnit().multi)draft.multiplier='';render();break;
   case 'set-mult':draft.multiplier=v==='полный формат'?'':v;render();break;
-  case 'thresholds':openPopover(el,'<h3>Пороги</h3><label class="field">Критическое значение<input id="badValue" inputmode="decimal" value="'+esc(draft.bad)+'" placeholder="0"></label><label class="field">Целевое значение<input id="goodValue" inputmode="decimal" value="'+esc(draft.good||draft.plan)+'" placeholder="0"></label><div class="popup-actions"><button class="link" data-action="clear-thresholds">Удалить</button><button class="save" data-action="apply-thresholds" aria-label="Применить">✓</button></div>',245);break;
+  case 'thresholds':openPopover(el,'<h3>Пороги</h3><label class="field">Критическое значение<input id="badValue" inputmode="decimal" value="'+esc(draft.bad)+'" placeholder="0"></label><label class="field">Целевое значение<input id="goodValue" inputmode="decimal" value="'+esc(draft.good||draft.plan)+'" placeholder="0"></label><div class="popup-actions"><button class="link" data-action="clear-thresholds">Удалить</button><button class="save" data-action="apply-thresholds" aria-label="Применить">'+fontIcon('E75E',16)+'</button></div>',245);break;
   case 'apply-thresholds':draft.bad=$('badValue').value;draft.good=$('goodValue').value;draft.thresholds=true;render();break;
   case 'clear-thresholds':draft.thresholds=false;draft.bad='';draft.good='';render();break;
   case 'dismiss-pop':hidePopover();break;
