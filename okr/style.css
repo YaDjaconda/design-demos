@@ -49,16 +49,26 @@ input::placeholder,textarea::placeholder{color:#8991a999;opacity:1}
 .tools .help{background:#ece8ff;border:1px solid #d4ccff}
 .shade{position:fixed;inset:0;background:#0008;z-index:9}
 .unit-menu,.wizard{position:fixed;left:var(--sidebar);top:0;z-index:10;background:#fff;max-height:100dvh;box-shadow:var(--shadow)}
-.unit-menu{width:240px;padding:8px 6px;border-radius:0 0 8px 0;overflow:visible}
-.unit-head{display:flex;align-items:center;padding:4px 12px;color:var(--muted);font-size:14px;height:34px;letter-spacing:.05em}
-.unit-head .close{margin-left:auto}
-.unit-item{display:flex;align-items:center;text-align:left;height:38px;border-radius:6px;padding:0 14px;width:100%;gap:8px;font-size:16px;white-space:nowrap}
-.unit-item:hover,.unit-item:focus-visible,.unit-item.selected{background:#f1f2f6}
-.unit-icon{color:var(--muted);font-size:22px;width:22px;display:inline-grid;place-items:center;text-align:center}
-.unit-icon.logical{font-size:11px}
-.unit-tail{margin-left:auto;display:flex;align-items:center;gap:4px;padding:4px 0;font-size:14px}
-.unit-tail img{height:16px;width:8px}
-.unit-divider{margin:10px 12px;border:0;border-top:1px solid #eee}
+.unit-menu{width:240px;padding:8px;border-radius:8px;overflow:visible;box-shadow:0 0 23px #0000001f,0 0 7.5px #0000001f}
+.unit-head{display:flex;align-items:center;justify-content:space-between;padding-left:12px;height:28px;margin-bottom:6px;color:#8991a9;font-size:14px;letter-spacing:1.25px;line-height:normal}
+.unit-close{display:grid;place-items:center;position:relative;flex:none;width:32px;height:28px;background:transparent}
+.unit-close img{display:block;max-width:none;width:auto;height:auto}
+.unit-close:hover img,.unit-close:focus-visible img{visibility:hidden}
+.unit-close:hover::after,.unit-close:focus-visible::after{content:"";position:absolute;inset:0;pointer-events:none;background:#1e5391;mask:url('assets/9600bfd2d934ae82.svg') center / auto no-repeat}
+.unit-formats{display:flex;flex-direction:column;gap:6px}
+.unit-item{display:flex;align-items:center;text-align:left;height:32px;border-radius:16px;width:100%;gap:0;font-size:16px;line-height:normal;white-space:nowrap;position:relative;color:#000}
+.unit-item:hover,.unit-item:focus-within,.unit-item.selected{background:#f3f4f8}
+.unit-main{display:flex;align-items:center;text-align:left;gap:8px;height:32px;flex:1;min-width:0;padding:0 8px 0 12px;border-radius:16px;overflow:hidden}
+.unit-item:not(.with-mult) .unit-label{padding-top:1px}
+.unit-item.with-mult .unit-main{padding-right:0}
+.unit-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:-.2256px}
+.unit-icon{color:#656c87;flex:none;display:grid;place-items:center;width:24px;height:24px;line-height:1}
+.unit-icon .ds-icon{font-size:24px}
+.unit-tail{display:flex;align-items:center;gap:4px;padding:0 8px 0 12px;font-size:14px;letter-spacing:-.1974px;height:24px;border-radius:100px;flex:none;color:#000;line-height:normal}
+.unit-tail .ds-icon{color:#656c87;font-size:16px}
+.unit-tail:hover,.unit-tail[aria-expanded="true"]{background:#fff}
+.unit-divider{height:28px;display:flex;align-items:center;padding:4px 16px 0}
+.unit-divider span{height:1px;flex:1;background:#0000000a}
 .mult-menu{background:white;box-shadow:0 4px 18px #0003;border-radius:7px;padding:8px;position:absolute;left:100%;width:170px;z-index:12}
 .list-option{width:100%;display:block;text-align:left;padding:8px 12px;line-height:18px;border-radius:5px}
 .list-option:hover,.list-option:focus-visible{background:#eef0f5}
@@ -169,7 +179,7 @@ input::placeholder,textarea::placeholder{color:#8991a999;opacity:1}
 @media(max-width:720px){:root{--sidebar:48px;--rail:0px}.navigation{overflow:hidden}.logo{font-size:0;padding:9px}.logo-mark{font-size:20px}.nav-more,.enterprise,.nav-row>small,.nav-arrow{display:none}.nav-row{padding:0 12px;font-size:0}.nav-row>span{font-size:20px}.nav-row.active>span:after{content:"✓"}.tools{display:none}.empty{flex-direction:column-reverse;gap:8px;width:calc(100% - 32px)}.hierarchy{width:160px;height:160px}.wizard{width:calc(100vw - var(--sidebar))}.owner{max-width:43%;font-size:13px}.parent{font-size:12px}.due{font-size:12px}.wizard-head{gap:4px;padding-left:4px}.wizard-head .close{width:24px}.short-names{flex-direction:column}.goal-list{padding:12px}.goal-list .registry-head,.goal-row{grid-template-columns:minmax(110px,1fr) 54px 54px 24px;gap:6px}.goal-row .goal-due,.registry-head .goal-due{display:none}}
 
 /* Keep the numeric glyph inside its menu slot; the description is an inline editor. */
-.unit-icon.number{font-size:15px;letter-spacing:-.06em;flex:none}.description{resize:none}
+.description{resize:none}
 
 /* Design-system glyphs are rendered from the provided fonts, not system symbols. */
 .logo .logo-mark{font-size:24px;color:#0c94ff;font-weight:400;letter-spacing:0}

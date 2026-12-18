@@ -4,10 +4,10 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const img = (file, alt='') => '<img src="assets/'+file+'" alt="'+esc(alt)+'">';
 const fontIcon=(code,size=24,extra='')=>'<span class="ds-icon ds-icon-'+size+(extra?' '+extra:'')+'" aria-hidden="true">&#x'+code+';</span>';
 const trendIcon=(more)=>fontIcon('E634',24,more?'':'reverse-trend');
-const unitGlyph=(unit)=>unit.id==='money'?fontIcon('E696'):esc(unit.glyph);
+const unitGlyph=unit=>fontIcon(unit.glyph);
 const closeIcon = () => img('790936a8823fc8ee.svg');
 const asset = {check:'855208da668e17cd.svg',dot:'a316cbc22b5aa8d9.svg',radio:'5848720ea9a1f8f0.svg'};
-const units = [{id:'logical',title:'Логическая (да/нет)',glyph:'Bool'},{id:'money',title:'Деньги',glyph:'♧',multi:true},{id:'number',title:'Число',glyph:'123',multi:true},{id:'percent',title:'Процент',glyph:'%'},{id:'time',title:'Время',glyph:'◷'}];
+const units = [{id:'logical',title:'Логическая (да/нет)',glyph:'EA6A'},{id:'money',title:'Деньги',glyph:'E696',multi:true},{id:'number',title:'Число',glyph:'EAAF',multi:true},{id:'percent',title:'Процент',glyph:'E703'},{id:'time',title:'Время',glyph:'EB5B'}];
 const unit = id=>units.find(u=>u.id===id)||units[2];
 const stages = {repeat:'Повторение',value:'Значение',interim:'Промежуточные итоги',total:'Общий итог'};
 const valueNames = {manual:'Вручную',metric:'KPI',formula:'По формуле',tasks:'По задачам',subgoals:'По подцелям'};
@@ -39,9 +39,47 @@ function updateRegistry(){
 }
 function showMenu(){
   pageMode='menu';draft=null;step='initial';dialog='';error='';hidePopover();$('shade').hidden=false;$('wizard').hidden=true;$('unitMenu').hidden=false;
-  $('unitMenu').innerHTML='<div class="unit-head">ЦЕЛЬ<button class="close" data-action="close" title="Закрыть" aria-label="Закрыть">'+closeIcon()+'</button></div>'+units.map(u=>'<div class="unit-item" role="button" tabindex="0" data-action="start" data-type="'+u.id+'" data-mult="'+(u.multi?'тыс':'')+'"><span class="unit-icon '+u.id+'">'+unitGlyph(u)+'</span><span>'+u.title+'</span>'+(u.multi?'<button type="button" class="unit-tail" data-action="mult-menu" data-type="'+u.id+'" aria-label="Выбрать множитель '+u.title+'">тыс '+img('9180a90b0ce25479.svg')+'</button>':'')+'</div>').join('')+'<hr class="unit-divider"><button class="unit-item" data-action="start" data-type="group" data-mult=""><span class="unit-icon">⊞</span>Группа</button>';
+  const row=(u)=>{
+    const primary='<button type="button" class="unit-main" data-action="start" data-type="'+u.id+'" data-mult="'+(u.multi?'тыс':'')+'"><span class="unit-icon">'+unitGlyph(u)+'</span><span class="unit-label">'+esc(u.title)+'</span></button>';
+    return '<div class="unit-item'+(u.multi?' with-mult':'')+'">'+primary+(u.multi?'<button type="button" class="unit-tail" data-action="mult-menu" data-type="'+u.id+'" aria-label="Выбрать множитель: '+esc(u.title)+'" aria-expanded="false">тыс '+fontIcon('E9AB',16)+'</button>':'')+'</div>';
+  };
+  $('unitMenu').innerHTML='<div class="unit-head"><span>ЦЕЛЬ</span><button type="button" class="unit-close" data-action="close" title="Закрыть" aria-label="Закрыть">'+img('9600bfd2d934ae82.svg')+'</button></div><div class="unit-formats">'+units.map(row).join('')+'</div><div class="unit-divider" aria-hidden="true"><span></span></div>'+row({id:'group',title:'Группа',glyph:'E668'});
 }
+let multHoverTimer;
+function closeMultiplier(){
+  clearTimeout(multHoverTimer);
+  $('unitMenu').querySelector('.mult-menu')?.remove();
+  $('unitMenu').querySelectorAll('.unit-tail[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+function showMultiplier(el){
+  if(pageMode!=='menu'||!el?.isConnected)return;
+  const current=$('unitMenu').querySelector('.mult-menu');
+  if(current?.dataset.type===el.dataset.type)return;
+  closeMultiplier();
+  const div=document.createElement('div');div.className='mult-menu';div.dataset.type=el.dataset.type;
+  const menuRect=$('unitMenu').getBoundingClientRect(),rowRect=el.closest('.unit-item').getBoundingClientRect();
+  div.style.top=(rowRect.top-menuRect.top)+'px';
+  div.innerHTML=multipliers.map(x=>'<button type="button" class="list-option" data-action="start" data-type="'+el.dataset.type+'" data-mult="'+esc(x)+'">'+esc(x)+'</button>').join('');
+  $('unitMenu').append(div);el.setAttribute('aria-expanded','true');
+}
+$('unitMenu').addEventListener('pointerover',e=>{
+  const tail=e.target.closest('.unit-tail');
+  if(tail){
+    if(tail.contains(e.relatedTarget))return;
+    clearTimeout(multHoverTimer);
+    if(tail.dataset.type==='number')showMultiplier(tail);
+    else multHoverTimer=setTimeout(()=>showMultiplier(tail),500);
+  }else if(e.target.closest('.unit-main')||e.target.closest('.unit-close')){
+    clearTimeout(multHoverTimer);
+    multHoverTimer=setTimeout(closeMultiplier,500);
+  }else if(e.target.closest('.mult-menu'))clearTimeout(multHoverTimer);
+});
+$('unitMenu').addEventListener('pointerout',e=>{
+  if(e.target.closest('.unit-tail')&&!e.target.closest('.unit-tail').contains(e.relatedTarget))clearTimeout(multHoverTimer);
+  if(!e.relatedTarget||!$('unitMenu').contains(e.relatedTarget)){clearTimeout(multHoverTimer);multHoverTimer=setTimeout(closeMultiplier,250);}
+});
 function startGoal(type,mult=''){
+  closeMultiplier();
   if(mult==='полный формат')mult='';
   draft=draftGoal(type,mult);step='initial';pageMode='wizard';error='';$('unitMenu').hidden=true;$('shade').hidden=false;$('wizard').hidden=false;render(true)
 }
@@ -109,7 +147,7 @@ function saveGoal(){
   closeAll();updateRegistry();showToast('Цель сохранена');
 }
 function showToast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2200)}
-function hidePopover(){pop=null;$('popover').hidden=true;$('popover').innerHTML='';document.querySelector('.mult-menu')?.remove()}
+function hidePopover(){pop=null;$('popover').hidden=true;$('popover').innerHTML='';closeMultiplier()}
 function openPopover(anchor,html,width=220){
   hidePopover();const p=$('popover');p.style.width=width+'px';p.innerHTML=html;p.hidden=false;pop=anchor;
   const r=anchor.getBoundingClientRect(),body=p.getBoundingClientRect();
@@ -138,10 +176,7 @@ function perform(el){
  const a=el.dataset.action,v=el.dataset.value;
  if(a==='close'){closeAll();return}
  if(a==='start'){startGoal(el.dataset.type,el.dataset.mult);return}
- if(a==='mult-menu'){
-   const existing=document.querySelector('.mult-menu');existing?.remove();
-   const div=document.createElement('div');div.className='mult-menu';div.style.top=(el.closest('.unit-item').offsetTop-4)+'px';div.innerHTML=multipliers.map(x=>'<button class="list-option" data-action="start" data-type="'+el.dataset.type+'" data-mult="'+esc(x)+'">'+esc(x)+'</button>').join('');$('unitMenu').append(div);return
- }
+ if(a==='mult-menu'){showMultiplier(el);return}
  if(a==='edit-goal'){const found=goals.find(x=>x.id===el.dataset.id);if(!found)return;draft=structuredClone(found);step='done';error='';pageMode='wizard';$('shade').hidden=false;$('wizard').hidden=false;render();return}
  if(a==='remove-goal'){if(confirm('Удалить цель?')){goals=goals.filter(x=>x.id!==el.dataset.id);persist();updateRegistry()}return}
  if(!draft)return;
@@ -204,7 +239,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-action]');if(el){e.stopPropagation();perform(el);return}
  if(pop&&!e.target.closest('#popover')&&!e.target.closest('#editor'))hidePopover();
  if(e.target===$('shade')){if(pageMode==='menu')closeAll();else if(pageMode==='wizard')hidePopover()}
- if(pageMode==='menu'&&!e.target.closest('#unitMenu'))document.querySelector('.mult-menu')?.remove();
+ if(pageMode==='menu'&&!e.target.closest('#unitMenu'))closeMultiplier();
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(dialog)closeEditor();else if(pop||document.querySelector('.mult-menu'))hidePopover();else if(pageMode!=='closed')closeAll();return}
